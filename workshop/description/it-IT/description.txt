@@ -1,0 +1,20 @@
+Sephiria sembra semplice, ma fa lavorare CPU e GPU molto più del necessario: il PC si scalda, le ventole si fanno sentire e i consumi salgono. OptiFix elimina il lavoro inutile che il gioco svolge a ogni fotogramma: consuma meno e gira più fresco e silenzioso, senza abbassare il frame rate.
+
+[h2]Cosa fa[/h2]
+[list]
+[*][b]Risoluzione di rendering[/b]: disegna il mondo di gioco al 50% per impostazione predefinita e lo riscala con un filtro nitido, perfetto al pixel. La pixel art mantiene tutti i dettagli e l'interfaccia resta a piena risoluzione. Per il consumo minimo c'è il 25%.
+[*][b]Effetti schermo solo se visibili[/b]: il gioco elabora due effetti a schermo intero (glitch e distorsione) a ogni fotogramma, anche quando non si vede nulla. Ora vengono elaborati solo mentre un effetto è davvero sullo schermo.
+[*][b]Rendering HDR disattivato[/b]: riduce la precisione interna dei colori del gioco. Non riguarda l'uscita HDR verso il monitor, quindi le impostazioni dello schermo non cambiano.
+[*][b]Meno thread di lavoro[/b]: Unity crea un thread di lavoro per quasi ogni thread della CPU, ma le attività in background di questo gioco sono minime. Con 4, i core inattivi possono riposare.
+[*][b]Rete alleggerita in solitario[/b]: quando giochi da solo, il gioco prepara aggiornamenti di rete, li invia a se stesso e li ignora. La mod salta questo invio e smette non appena qualcuno si unisce.
+[*][b]FPS in background e limite FPS[/b]: scende a 15 FPS quando la finestra del gioco è in background (mai sotto 30 in multigiocatore). C'è anche un limite FPS opzionale che funziona perfino con il VSync attivo.
+[/list]
+
+[i]Misurato su un portatile con RTX 3060 a 3440×1440 e 100 FPS: con la risoluzione di rendering al 50% il consumo della GPU è sceso da 44 W a 30 W. I risultati dipendono dal tuo hardware.[/i]
+
+[h2]Da sapere[/h2]
+[list]
+[*]Le impostazioni sono nelle opzioni del gioco, nella pagina "OptiFix". Le modifiche si applicano subito.
+[*]Nessun file di gioco viene modificato. Tutto viene applicato mentre il gioco è in esecuzione e annullato quando disattivi la mod.
+[*]Serve solo a te. Gli amici possono unirsi senza installarla.
+[/list]

@@ -1,0 +1,20 @@
+Sephiria a l'air simple, mais il fait travailler votre processeur et votre carte graphique bien plus que nécessaire : le PC chauffe, les ventilateurs font du bruit et la consommation grimpe. OptiFix supprime le travail inutile que le jeu effectue à chaque image : il consomme moins et tourne plus frais et plus silencieux, sans baisser votre fréquence d'images.
+
+[h2]Ce que fait le mod[/h2]
+[list]
+[*][b]Résolution de rendu[/b]: dessine le monde du jeu à 50 % par défaut puis l'agrandit avec un filtrage net, au pixel près. Le pixel art garde tous ses détails et l'interface reste en pleine résolution. 25 % est disponible pour consommer le moins possible.
+[*][b]Effets d'écran seulement s'ils sont visibles[/b]: le jeu calcule deux effets plein écran (glitch et distorsion) à chaque image, même quand rien n'est affiché. Ils ne tournent désormais que lorsqu'un effet est réellement à l'écran.
+[*][b]Rendu HDR désactivé[/b]: réduit la précision interne des couleurs du jeu. Ce n'est pas la sortie HDR vers l'écran : vos réglages d'affichage ne changent pas.
+[*][b]Moins de threads de travail[/b]: Unity crée un thread de travail pour presque chaque thread du processeur, mais les tâches de fond de ce jeu sont minuscules. Avec 4, les cœurs inutilisés peuvent se mettre en veille.
+[*][b]Réseau allégé en solo[/b]: en solo, le jeu prépare des mises à jour réseau, se les envoie à lui-même puis les ignore. Le mod saute cet envoi et s'arrête dès que quelqu'un vous rejoint.
+[*][b]FPS en arrière-plan et limite de FPS[/b]: descend à 15 FPS quand la fenêtre du jeu est en arrière-plan (jamais sous 30 en multijoueur). Une limite de FPS optionnelle fonctionne même avec la synchro verticale.
+[/list]
+
+[i]Mesuré sur un portable RTX 3060 en 3440×1440 à 100 FPS : à 50 % de résolution de rendu, la consommation du GPU est passée de 44 W à 30 W. Les résultats dépendent de votre matériel.[/i]
+
+[h2]Bon à savoir[/h2]
+[list]
+[*]Les réglages se trouvent dans les options du jeu, sur la page « OptiFix ». Les changements s'appliquent immédiatement.
+[*]Aucun fichier du jeu n'est modifié. Tout est appliqué pendant que le jeu tourne et annulé quand vous désactivez le mod.
+[*]Vous seul en avez besoin. Vos amis peuvent vous rejoindre sans l'installer.
+[/list]

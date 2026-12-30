@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <AssemblyName>PowerSaver</AssemblyName>
+    <RootNamespace>PowerSaver</RootNamespace>
+    <Nullable>disable</Nullable>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutDir>$(MSBuildProjectDirectory)\package\bin\</OutDir>
+    <GameDir Condition="'$(GameDir)' == ''">$(MSBuildProjectDirectory)\..\..\Sephiria-game\Sephiria</GameDir>
+    <Managed>$(GameDir)\Sephiria_Data\Managed</Managed>
+    <DefineConstants Condition="'$(DiagnosticsBuild)' == 'true'">$(DefineConstants);POWERSAVER_DIAGNOSTICS</DefineConstants>
+    <OutDir Condition="'$(DiagnosticsBuild)' == 'true'">$(MSBuildProjectDirectory)\obj\diagnostics\bin\</OutDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Census.cs;FadedUi.cs;Health.cs;Nvml.cs;PowerTest.cs;Profiler.cs" Condition="'$(DiagnosticsBuild)' != 'true'" />
+    <Reference Include="Unity.TextMeshPro" HintPath="$(Managed)\Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="Assembly-CSharp" HintPath="$(Managed)\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="Mirror" HintPath="$(Managed)\Mirror.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(Managed)\0Harmony.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(Managed)\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.IMGUIModule" HintPath="$(Managed)\UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="UnityEngine.TextRenderingModule" HintPath="$(Managed)\UnityEngine.TextRenderingModule.dll" Private="false" />
+    <Reference Include="UnityEngine.ParticleSystemModule" HintPath="$(Managed)\UnityEngine.ParticleSystemModule.dll" Private="false" />
+    <Reference Include="UnityEngine.AudioModule" HintPath="$(Managed)\UnityEngine.AudioModule.dll" Private="false" />
+    <Reference Include="UnityEngine.AnimationModule" HintPath="$(Managed)\UnityEngine.AnimationModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UIModule" HintPath="$(Managed)\UnityEngine.UIModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UI" HintPath="$(Managed)\UnityEngine.UI.dll" Private="false" />
+    <Reference Include="Unity.RenderPipelines.Core.Runtime" HintPath="$(Managed)\Unity.RenderPipelines.Core.Runtime.dll" Private="false" />
+    <Reference Include="Unity.RenderPipelines.Universal.Runtime" HintPath="$(Managed)\Unity.RenderPipelines.Universal.Runtime.dll" Private="false" />
+    <Reference Include="Unity.RenderPipelines.Universal.2D.Runtime" HintPath="$(Managed)\Unity.RenderPipelines.Universal.2D.Runtime.dll" Private="false" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,20 @@
+Sephiria sieht schlicht aus, lässt CPU und Grafikkarte aber deutlich mehr arbeiten als nötig. Der PC wird warm, die Lüfter werden laut und der Stromverbrauch steigt. OptiFix streicht die überflüssige Arbeit, die das Spiel in jedem Frame erledigt. So braucht es weniger Strom und läuft kühler und leiser, ohne dass deine Bildrate sinkt.
+
+[h2]Was die Mod macht[/h2]
+[list]
+[*][b]Renderauflösung[/b]: zeichnet die Spielwelt standardmäßig mit 50 % und skaliert sie mit scharfer, pixelgenauer Filterung wieder hoch. Die Pixelgrafik behält alle Details, die Oberfläche bleibt in voller Auflösung. Für den geringsten Stromverbrauch gibt es 25 %.
+[*][b]Bildschirmeffekte nur wenn sichtbar[/b]: das Spiel berechnet in jedem Frame zwei Vollbild-Effekte (Glitch und Verzerrung), auch wenn gar nichts zu sehen ist. Jetzt laufen sie nur, während ein Effekt tatsächlich angezeigt wird.
+[*][b]HDR-Rendering aus[/b]: senkt die interne Farbgenauigkeit des Spiels. Das ist nicht die HDR-Ausgabe an den Monitor, deine Anzeigeeinstellungen bleiben also unberührt.
+[*][b]Weniger Worker-Threads[/b]: Unity startet fast für jeden CPU-Thread einen Worker-Thread, die Hintergrundaufgaben dieses Spiels sind aber winzig. Mit 4 Threads können ungenutzte Kerne schlafen.
+[*][b]Netzwerk-Abkürzung im Solospiel[/b]: allein verpackt das Spiel Netzwerk-Updates, schickt sie an sich selbst und verwirft sie. Die Mod überspringt diesen Versand und hört damit auf, sobald jemand beitritt.
+[*][b]Hintergrund-FPS und FPS-Limit[/b]: senkt die Bildrate auf 15 FPS, solange das Spielfenster im Hintergrund ist (im Mehrspieler nie unter 30). Dazu gibt es ein optionales FPS-Limit, das auch mit VSync funktioniert.
+[/list]
+
+[i]Gemessen auf einem RTX-3060-Laptop bei 3440×1440 und 100 FPS: Bei 50 % Renderauflösung sank die GPU-Leistungsaufnahme von 44 W auf 30 W. Die Ergebnisse hängen von deiner Hardware ab.[/i]
+
+[h2]Gut zu wissen[/h2]
+[list]
+[*]Die Einstellungen findest du in den Spieloptionen auf der Seite „OptiFix“. Änderungen wirken sofort.
+[*]Es werden keine Spieldateien verändert. Alles wird zur Laufzeit angewendet und beim Deaktivieren der Mod rückgängig gemacht.
+[*]Nur du brauchst die Mod. Freunde können ohne sie beitreten.
+[/list]

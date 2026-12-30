@@ -1,0 +1,20 @@
+Sephiria looks simple, but it makes your CPU and GPU work far harder than they need to, so your PC runs hot, fans get loud and power use climbs. OptiFix cuts out the wasted work the game does every frame, so it uses less power and runs cooler and quieter, without lowering your frame rate.
+
+[h2]What it does[/h2]
+[list]
+[*][b]Render resolution[/b]: draws the game world at 50% by default and scales it back up with sharp, pixel-perfect filtering. The pixel art keeps all its detail and the UI stays at full resolution. 25% gives the lowest power use.
+[*][b]Screen effects only while visible[/b]: the game runs two full-screen effect passes (glitch and distortion) every frame, even when nothing is showing. Now they only run while an effect is on screen.
+[*][b]HDR rendering off[/b]: lowers the game's internal colour precision. This is not HDR monitor output, so your display settings are not affected.
+[*][b]Fewer worker threads[/b]: Unity starts a worker thread for almost every CPU thread, but this game's background jobs are tiny. Using 4 lets idle cores sleep.
+[*][b]Solo network skip[/b]: when you play alone, the game packs up network updates, sends them to itself and ignores them. The mod skips that send, and stops as soon as someone joins.
+[*][b]Background FPS and frame cap[/b]: drops to 15 FPS while the game window is in the background (never below 30 in multiplayer). There is also an optional frame rate cap that works even with VSync on.
+[/list]
+
+[i]Measured on an RTX 3060 laptop at 3440×1440 and 100 FPS: GPU power fell from 44 W to 30 W at 50% render resolution. Results depend on your hardware.[/i]
+
+[h2]Good to know[/h2]
+[list]
+[*]Settings are in the game's Options, on the OptiFix page. Changes apply instantly.
+[*]No game files are changed. Everything is applied while the game runs and undone when you disable the mod.
+[*]Only you need it. Friends can join you without installing it.
+[/list]

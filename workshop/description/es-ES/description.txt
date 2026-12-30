@@ -1,0 +1,20 @@
+Sephiria parece sencillo, pero hace trabajar a tu CPU y tu GPU mucho más de lo necesario: el PC se calienta, los ventiladores hacen ruido y el consumo sube. OptiFix elimina el trabajo inútil que hace el juego en cada fotograma, para que consuma menos y funcione más fresco y silencioso, sin bajar tus FPS.
+
+[h2]Qué hace[/h2]
+[list]
+[*][b]Resolución de render[/b]: dibuja el mundo del juego al 50 % por defecto y lo vuelve a escalar con un filtrado nítido, píxel a píxel. El pixel art conserva todo su detalle y la interfaz sigue a resolución completa. Hay un 25 % para el consumo mínimo.
+[*][b]Efectos de pantalla solo si se ven[/b]: el juego procesa dos efectos a pantalla completa (glitch y distorsión) en cada fotograma, aunque no se vea nada. Ahora solo se procesan mientras un efecto está en pantalla.
+[*][b]Render HDR desactivado[/b]: reduce la precisión interna del color del juego. No es la salida HDR al monitor, así que tu configuración de pantalla no cambia.
+[*][b]Menos hilos de trabajo[/b]: Unity crea un hilo de trabajo por casi cada hilo de la CPU, pero las tareas de fondo de este juego son mínimas. Con 4, los núcleos libres pueden dormir.
+[*][b]Atajo de red en solitario[/b]: cuando juegas solo, el juego empaqueta actualizaciones de red, se las envía a sí mismo y las ignora. El mod se salta ese envío y lo deja de hacer en cuanto alguien se une.
+[*][b]FPS en segundo plano y límite de FPS[/b]: baja a 15 FPS mientras la ventana del juego está en segundo plano (nunca por debajo de 30 en multijugador). También hay un límite de FPS opcional que funciona incluso con VSync.
+[/list]
+
+[i]Medido en un portátil con RTX 3060 a 3440×1440 y 100 FPS: con la resolución de render al 50 %, el consumo de la GPU bajó de 44 W a 30 W. Los resultados dependen de tu hardware.[/i]
+
+[h2]A tener en cuenta[/h2]
+[list]
+[*]Los ajustes están en las opciones del juego, en la página «OptiFix». Los cambios se aplican al instante.
+[*]No se modifica ningún archivo del juego. Todo se aplica mientras el juego está en marcha y se deshace al desactivar el mod.
+[*]Solo lo necesitas tú. Tus amigos pueden unirse sin instalarlo.
+[/list]

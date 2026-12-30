@@ -1,0 +1,20 @@
+Sephiria sade görünse de işlemcinizi ve ekran kartınızı gerekenden çok daha fazla çalıştırır: bilgisayar ısınır, fanlar gürültü yapar ve güç tüketimi artar. OptiFix, oyunun her karede yaptığı gereksiz işi ortadan kaldırır; böylece kare hızınız düşmeden daha az güç harcar, daha serin ve sessiz çalışır.
+
+[h2]Ne yapar[/h2]
+[list]
+[*][b]Render çözünürlüğü[/b]: oyun dünyasını varsayılan olarak %50'de çizer ve keskin, piksel hassasiyetinde bir filtreyle tekrar büyütür. Piksel sanatı tüm ayrıntısını korur, arayüz tam çözünürlükte kalır. En düşük güç tüketimi için %25 seçeneği de var.
+[*][b]Ekran efektleri yalnızca görünürken[/b]: oyun, ekranda hiçbir şey yokken bile her karede iki tam ekran efekti (glitch ve bozulma) işler. Artık yalnızca bir efekt gerçekten ekrandayken çalışırlar.
+[*][b]HDR render kapalı[/b]: oyunun dahili renk hassasiyetini düşürür. Bu, monitöre HDR çıkışı değildir; ekran ayarlarınız etkilenmez.
+[*][b]Daha az iş parçacığı[/b]: Unity neredeyse her CPU iş parçacığı için bir çalışan iş parçacığı başlatır, ama bu oyunun arka plan işleri çok küçüktür. 4 tane kullanmak boştaki çekirdeklerin uyumasını sağlar.
+[*][b]Tek oyunculu ağ kısayolu[/b]: tek başınıza oynarken oyun ağ güncellemelerini paketleyip kendine gönderir ve yok sayar. Mod bu gönderimi atlar ve biri katıldığı anda bırakır.
+[*][b]Arka plan FPS ve FPS sınırı[/b]: oyun penceresi arka plandayken 15 FPS'ye düşer (çok oyunculuda asla 30'un altına inmez). VSync açıkken bile çalışan isteğe bağlı bir FPS sınırı da vardır.
+[/list]
+
+[i]RTX 3060'lı bir dizüstünde 3440×1440 ve 100 FPS'de ölçüldü: %50 render çözünürlüğünde GPU güç tüketimi 44 W'tan 30 W'a düştü. Sonuçlar donanımınıza göre değişir.[/i]
+
+[h2]Bilmekte fayda var[/h2]
+[list]
+[*]Ayarlar oyunun seçeneklerinde, "OptiFix" sayfasındadır. Değişiklikler hemen uygulanır.
+[*]Hiçbir oyun dosyası değiştirilmez. Her şey oyun çalışırken uygulanır ve modu kapattığınızda geri alınır.
+[*]Yalnızca sizin yüklemeniz yeterli. Arkadaşlarınız yüklemeden katılabilir.
+[/list]

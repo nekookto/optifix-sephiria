@@ -1,0 +1,20 @@
+Sephiria parece simples, mas faz a CPU e a GPU trabalharem muito mais do que o necessário: o PC esquenta, as ventoinhas fazem barulho e o consumo de energia sobe. O OptiFix corta o trabalho desnecessário que o jogo faz a cada quadro, para ele gastar menos energia e rodar mais frio e silencioso, sem baixar sua taxa de quadros.
+
+[h2]O que faz[/h2]
+[list]
+[*][b]Resolução de render[/b]: desenha o mundo do jogo em 50% por padrão e amplia de volta com um filtro nítido, perfeito no pixel. A pixel art mantém todos os detalhes e a interface continua em resolução total. Há 25% para o menor consumo possível.
+[*][b]Efeitos de tela só quando visíveis[/b]: o jogo processa dois efeitos de tela cheia (glitch e distorção) a cada quadro, mesmo quando nada aparece. Agora eles só rodam enquanto um efeito está de fato na tela.
+[*][b]Render HDR desativado[/b]: reduz a precisão interna de cores do jogo. Não é a saída HDR para o monitor, então suas configurações de tela não mudam.
+[*][b]Menos threads de trabalho[/b]: a Unity cria uma thread de trabalho para quase cada thread da CPU, mas as tarefas em segundo plano deste jogo são mínimas. Com 4, os núcleos ociosos podem descansar.
+[*][b]Atalho de rede no solo[/b]: quando você joga sozinho, o jogo empacota atualizações de rede, envia para si mesmo e as ignora. O mod pula esse envio e para assim que alguém entra.
+[*][b]FPS em segundo plano e limite de FPS[/b]: cai para 15 FPS enquanto a janela do jogo está em segundo plano (nunca abaixo de 30 no multijogador). Há também um limite de FPS opcional que funciona até com o VSync ligado.
+[/list]
+
+[i]Medido em um notebook com RTX 3060 em 3440×1440 a 100 FPS: com a resolução de render em 50%, o consumo da GPU caiu de 44 W para 30 W. Os resultados dependem do seu hardware.[/i]
+
+[h2]Bom saber[/h2]
+[list]
+[*]As configurações ficam nas opções do jogo, na página "OptiFix". As mudanças valem na hora.
+[*]Nenhum arquivo do jogo é alterado. Tudo é aplicado enquanto o jogo roda e desfeito quando você desativa o mod.
+[*]Só você precisa dele. Seus amigos podem entrar sem instalar.
+[/list]

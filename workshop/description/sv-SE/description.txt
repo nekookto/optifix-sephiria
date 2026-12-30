@@ -1,0 +1,20 @@
+Sephiria ser enkelt ut, men låter processorn och grafikkortet jobba mycket mer än nödvändigt: datorn blir varm, fläktarna låter och strömförbrukningen ökar. OptiFix tar bort onödigt arbete som spelet gör varje bildruta, så att det drar mindre ström och går svalare och tystare, utan att sänka bildfrekvensen.
+
+[h2]Vad det gör[/h2]
+[list]
+[*][b]Renderupplösning[/b]: ritar spelvärlden i 50 % som standard och skalar upp den igen med skarp, pixelperfekt filtrering. Pixelgrafiken behåller alla detaljer och gränssnittet visas i full upplösning. 25 % finns för lägsta möjliga strömförbrukning.
+[*][b]Skärmeffekter bara när de syns[/b]: spelet beräknar två helskärmseffekter (glitch och förvrängning) varje bildruta, även när inget syns. Nu körs de bara medan en effekt faktiskt visas.
+[*][b]HDR-rendering av[/b]: sänker spelets interna färgprecision. Det är inte HDR-utgång till skärmen, så dina skärminställningar påverkas inte.
+[*][b]Färre arbetstrådar[/b]: Unity startar en arbetstråd för nästan varje CPU-tråd, men spelets bakgrundsjobb är pyttesmå. Med 4 kan lediga kärnor gå i viloläge.
+[*][b]Nätverksgenväg i solospel[/b]: när du spelar ensam paketerar spelet nätverksuppdateringar, skickar dem till sig självt och ignorerar dem. Moddet hoppar över det och slutar så fort någon ansluter.
+[*][b]FPS i bakgrunden och FPS-gräns[/b]: sänker till 15 FPS medan spelfönstret ligger i bakgrunden (aldrig under 30 i flerspelarläge). Det finns också en valfri FPS-gräns som fungerar även med VSync på.
+[/list]
+
+[i]Uppmätt på en bärbar dator med RTX 3060 i 3440×1440 och 100 FPS: med 50 % renderupplösning sjönk grafikkortets effekt från 44 W till 30 W. Resultatet beror på din hårdvara.[/i]
+
+[h2]Bra att veta[/h2]
+[list]
+[*]Inställningarna finns i spelets alternativ, på sidan ”OptiFix”. Ändringar gäller direkt.
+[*]Inga spelfiler ändras. Allt tillämpas medan spelet körs och återställs när du stänger av moddet.
+[*]Bara du behöver det. Vänner kan ansluta utan att installera det.
+[/list]

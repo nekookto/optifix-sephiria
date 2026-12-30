@@ -1,0 +1,20 @@
+Sephiria wygląda prosto, ale obciąża procesor i kartę graficzną znacznie bardziej, niż to potrzebne: komputer się nagrzewa, wentylatory hałasują, a pobór energii rośnie. OptiFix usuwa zbędną pracę, którą gra wykonuje w każdej klatce, więc zużywa mniej energii i działa chłodniej i ciszej, bez obniżania liczby klatek.
+
+[h2]Co robi[/h2]
+[list]
+[*][b]Rozdzielczość renderu[/b]: domyślnie rysuje świat gry w 50% i powiększa go ostrym filtrem co do piksela. Pixel art zachowuje wszystkie szczegóły, a interfejs pozostaje w pełnej rozdzielczości. Dla najniższego poboru energii jest opcja 25%.
+[*][b]Efekty ekranu tylko gdy widoczne[/b]: gra w każdej klatce przetwarza dwa pełnoekranowe efekty (glitch i zniekształcenie), nawet gdy nic nie widać. Teraz działają tylko wtedy, gdy efekt faktycznie jest na ekranie.
+[*][b]Wyłączony render HDR[/b]: obniża wewnętrzną precyzję kolorów gry. To nie jest wyjście HDR na monitor, więc ustawienia ekranu się nie zmieniają.
+[*][b]Mniej wątków roboczych[/b]: Unity tworzy wątek roboczy niemal dla każdego wątku procesora, a zadania w tle tej gry są drobne. Przy 4 wątkach wolne rdzenie mogą zasnąć.
+[*][b]Skrót sieciowy w grze solo[/b]: grając samemu, gra pakuje aktualizacje sieciowe, wysyła je sama do siebie i je ignoruje. Mod pomija to wysyłanie i przestaje, gdy tylko ktoś dołączy.
+[*][b]FPS w tle i limit FPS[/b]: obniża liczbę klatek do 15 FPS, gdy okno gry jest w tle (w trybie wieloosobowym nigdy poniżej 30). Jest też opcjonalny limit FPS, który działa nawet z włączoną synchronizacją pionową.
+[/list]
+
+[i]Zmierzone na laptopie z RTX 3060 w 3440×1440 przy 100 FPS: przy rozdzielczości renderu 50% pobór mocy GPU spadł z 44 W do 30 W. Wyniki zależą od sprzętu.[/i]
+
+[h2]Warto wiedzieć[/h2]
+[list]
+[*]Ustawienia znajdziesz w opcjach gry, na stronie „OptiFix”. Zmiany działają od razu.
+[*]Żadne pliki gry nie są zmieniane. Wszystko działa w trakcie gry i zostaje cofnięte po wyłączeniu moda.
+[*]Potrzebujesz go tylko ty. Znajomi mogą dołączyć bez instalowania.
+[/list]
