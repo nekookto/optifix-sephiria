@@ -4,11 +4,11 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
-namespace PowerSaver
+namespace OptiFix
 {
-    public sealed class PowerSaverMod : WorkshopModBase
+    public sealed class OptiFixMod : WorkshopModBase
     {
-        internal const string Tag = "[PowerSaver] ";
+        internal const string Tag = "[OptiFix] ";
         internal static ModOptions Options;
         internal static Harmony Harmony;
         internal static string Version = "?";
@@ -29,16 +29,16 @@ namespace PowerSaver
             Run("frame rate", FrameRate.Install);
             Run("rendering", Rendering.Install);
             Run("CPU patches", CpuPatches.Install);
-#if POWERSAVER_DIAGNOSTICS
+#if OPTIFIX_DIAGNOSTICS
             Run("faded UI culling", FadedUi.Install);
             Run("profiler", Profiler.Install);
             Run("power test", PowerTest.Install);
 #endif
 
-            host = new GameObject("PowerSaver");
+            host = new GameObject("OptiFix");
             Object.DontDestroyOnLoad(host);
             host.hideFlags = HideFlags.HideAndDontSave;
-            host.AddComponent<PowerSaverDriver>();
+            host.AddComponent<OptiFixDriver>();
             SceneManager.sceneLoaded += OnSceneLoaded;
             Debug.Log(Tag + $"{Version} ready. {Rendering.Describe()} {FrameRate.Describe()}");
         }
@@ -47,7 +47,7 @@ namespace PowerSaver
         {
             SceneManager.sceneLoaded -= OnSceneLoaded;
             if (host) Object.Destroy(host);
-#if POWERSAVER_DIAGNOSTICS
+#if OPTIFIX_DIAGNOSTICS
             Run("power test shutdown", PowerTest.Shutdown);
             Run("profiler shutdown", Profiler.Shutdown);
             Run("faded UI restore", FadedUi.Shutdown);
@@ -62,7 +62,7 @@ namespace PowerSaver
 
         private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-#if POWERSAVER_DIAGNOSTICS
+#if OPTIFIX_DIAGNOSTICS
             Run("scene settings", Rendering.OnSceneLoaded);
 #endif
             Run("frame pacing", FrameRate.Apply);
@@ -75,13 +75,13 @@ namespace PowerSaver
         }
     }
 
-    internal sealed class PowerSaverDriver : MonoBehaviour
+    internal sealed class OptiFixDriver : MonoBehaviour
     {
         private void Update()
         {
             FrameRate.Tick();
             Rendering.Tick();
-#if POWERSAVER_DIAGNOSTICS
+#if OPTIFIX_DIAGNOSTICS
             Profiler.Tick();
             PowerTest.Tick();
 #endif
@@ -94,7 +94,7 @@ namespace PowerSaver
             Rendering.GateScreenEffects();
         }
 
-#if POWERSAVER_DIAGNOSTICS
+#if OPTIFIX_DIAGNOSTICS
         private void OnGUI()
         {
             Profiler.DrawOverlay();

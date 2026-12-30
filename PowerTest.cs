@@ -4,7 +4,7 @@ using System.Text;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
 
-namespace PowerSaver
+namespace OptiFix
 {
     /// <summary>
     /// Steps through the GPU settings, holding each one for a short time, and measures frame rate,
@@ -81,7 +81,7 @@ namespace PowerSaver
             results = new Result[Steps.Length];
             phaseStart = Time.realtimeSinceStartup;
             table = null;
-            Debug.Log(PowerSaverMod.Tag + $"Power test started at {DateTime.Now:HH:mm:ss}. NVIDIA power readings {(Nvml.Available ? "available" : "unavailable")}.");
+            Debug.Log(OptiFixMod.Tag + $"Power test started at {DateTime.Now:HH:mm:ss}. NVIDIA power readings {(Nvml.Available ? "available" : "unavailable")}.");
         }
 
         internal static void Tick()
@@ -135,7 +135,7 @@ namespace PowerSaver
             Rendering.SetTest(new Rendering.TestSettings { Scale = s.Scale, Light = s.Light, Bloom = s.Bloom });
             FadedUi.TestOverride = s.CullUi;
             FadedUi.Refresh();
-            Debug.Log(PowerSaverMod.Tag + $"Power test step {index + 1}/{Steps.Length} at {DateTime.Now:HH:mm:ss}: {s.Name}");
+            Debug.Log(OptiFixMod.Tag + $"Power test step {index + 1}/{Steps.Length} at {DateTime.Now:HH:mm:ss}: {s.Name}");
         }
 
         private static void Finish(bool aborted)
@@ -166,7 +166,7 @@ namespace PowerSaver
             if (!gpu) text.Append("(GPU power can only be read on NVIDIA graphics.)\n");
             table = text.ToString();
             tableUntil = Time.realtimeSinceStartup + 90f;
-            Debug.Log(PowerSaverMod.Tag + $"{DateTime.Now:HH:mm:ss} " + table);
+            Debug.Log(OptiFixMod.Tag + $"{DateTime.Now:HH:mm:ss} " + table);
         }
 
         internal static void Shutdown()

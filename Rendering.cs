@@ -9,7 +9,7 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.RenderGraphModule;
 using UnityEngine.Rendering.Universal;
 
-namespace PowerSaver
+namespace OptiFix
 {
     /// <summary>
     /// Runtime-only render settings. Nothing here is written to the game files; everything is
@@ -97,7 +97,7 @@ namespace PowerSaver
             settings.AddSelectionBox(FilterKey, MenuText.Choices(FilterChoices), 0, MenuText.Label("upscale_filter"), _ => ApplyPipeline());
             settings.AddToggle(HdrKey, true, MenuText.Label("disable_hdr"), _ => ApplyPipeline());
             settings.AddSelectionBox(ScreenFxKey, MenuText.Choices(ScreenFxChoices), 0, MenuText.Label("screen_fx"), _ => ApplyScreenFxMode());
-#if POWERSAVER_DIAGNOSTICS
+#if OPTIFIX_DIAGNOSTICS
             // The power test measured no saving from these (RTX 3060 Laptop), so players don't see them.
             settings.AddSelectionBox(LightKey, LightChoices, 0, "2D lighting resolution", _ => ApplyPipeline());
             settings.AddSelectionBox(BloomKey, BloomChoices, 0, "Bloom", _ => ApplyVolumes());
@@ -127,9 +127,9 @@ namespace PowerSaver
                 }
             }
             if (glitch == null || distortion == null)
-                Debug.LogWarning(PowerSaverMod.Tag + $"Screen-effect passes found: glitch {glitch != null}, distortion {distortion != null}.");
+                Debug.LogWarning(OptiFixMod.Tag + $"Screen-effect passes found: glitch {glitch != null}, distortion {distortion != null}.");
             try { PatchFinalBlitFilter(); }
-            catch (Exception error) { Debug.LogWarning(PowerSaverMod.Tag + "Sharp upscaling unavailable (it will look smooth): " + error.Message); }
+            catch (Exception error) { Debug.LogWarning(OptiFixMod.Tag + "Sharp upscaling unavailable (it will look smooth): " + error.Message); }
             installed = true;
             ApplyPipeline();
             ApplyVolumes();
@@ -315,11 +315,11 @@ namespace PowerSaver
             {
                 if (method.IsAbstract || method.ContainsGenericParameters || method.GetMethodBody() == null) continue;
                 if (!PatchProcessor.ReadMethodBody(method).Any(op => Equals(op.Value, FilterModeGetter))) continue;
-                PowerSaverMod.Harmony.Patch(method, transpiler: transpiler);
+                OptiFixMod.Harmony.Patch(method, transpiler: transpiler);
                 patched++;
             }
             if (patched == 0) throw new InvalidOperationException("no filter-mode check found in FinalBlitPass.");
-            Debug.Log(PowerSaverMod.Tag + $"Sharp upscaling: patched {patched} final-blit method(s).");
+            Debug.Log(OptiFixMod.Tag + $"Sharp upscaling: patched {patched} final-blit method(s).");
         }
 
         private static IEnumerable<Type> WithNested(Type type)
@@ -371,7 +371,7 @@ namespace PowerSaver
             Extras.Clear();
         }
 
-#if POWERSAVER_DIAGNOSTICS
+#if OPTIFIX_DIAGNOSTICS
         internal static string Summary()
         {
             if (!installed) return "render: n/a";
@@ -382,7 +382,7 @@ namespace PowerSaver
 #endif
 
         // Hidden options keep the game's value in release builds, even if an older version saved another one.
-#if POWERSAVER_DIAGNOSTICS
+#if OPTIFIX_DIAGNOSTICS
         private static int Advanced(string key, int length) => Pick(key, 0, length);
         private static bool AdvancedToggle(string key) => options.GetBool(key, false);
 #else

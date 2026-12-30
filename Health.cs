@@ -7,7 +7,7 @@ using System.Text;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace PowerSaver
+namespace OptiFix
 {
     /// <summary>
     /// Slow-moving health numbers for spotting drift over a long session: process and per-thread

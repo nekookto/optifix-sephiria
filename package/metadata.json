@@ -43,15 +43,15 @@
     "schemaVersion": 1,
     "modId": "inuok.powersaver",
     "version": "0.3.0",
-    "author": "inuok",
+    "author": "nekookto",
     "multiplayer": {
       "installation": "local_only"
     },
     "modules": [
       {
         "type": "dll",
-        "path": "bin/PowerSaver.dll",
-        "entryClass": "PowerSaver.PowerSaverMod"
+        "path": "bin/OptiFix.dll",
+        "entryClass": "OptiFix.OptiFixMod"
       },
       {
         "type": "localization",

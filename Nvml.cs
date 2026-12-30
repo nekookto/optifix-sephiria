@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace PowerSaver
+namespace OptiFix
 {
     /// <summary>
     /// Reads board power, load and clocks from NVIDIA's driver library (nvml.dll, shipped with every

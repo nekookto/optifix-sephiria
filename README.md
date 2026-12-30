@@ -1,6 +1,6 @@
-# OptiFix (Power Saver)
+# OptiFix
 
-Workshop title: "OptiFix - Power Saving and Heat Reduction!". The mod id (`inuok.powersaver`), DLL and code still use the old Power Saver name so saved settings carry over.
+Workshop title: "OptiFix - Power Saving and Heat Reduction!". The `modId` stays `inuok.powersaver` so saved settings carry over and published Workshop updates stay compatible.
 
 A Workshop DLL mod for Sephiria 1.1.5 that cuts CPU and GPU work. Every change is made at runtime and undone when the mod is unloaded. No game files are patched.
 
@@ -27,7 +27,7 @@ Always on, with no menu entry:
 
 ### Diagnostics build
 
-`dotnet build PowerSaver.csproj -c Release -p:DiagnosticsBuild=true` (output in `obj/diagnostics/bin`) adds the developer options: 2D lighting resolution, bloom, film grain and chromatic aberration, skipping faded-out UI, the profiler overlay/log/script timing, and the power test. The power test measured no saving from the lighting, bloom and faded-UI options, so the release build leaves them at the game's values.
+`dotnet build OptiFix.csproj -c Release -p:DiagnosticsBuild=true` (output in `obj/diagnostics/bin`) adds the developer options: 2D lighting resolution, bloom, film grain and chromatic aberration, skipping faded-out UI, the profiler overlay/log/script timing, and the power test. The power test measured no saving from the lighting, bloom and faded-UI options, so the release build leaves them at the game's values.
 
 ## Recommended for low power
 
@@ -49,7 +49,7 @@ The manifest uses `"installation": "local_only"`, so only the person who wants i
 ## Build and test
 
 ```powershell
-dotnet build PowerSaver.csproj -c Release -p:GameDir="C:\Program Files (x86)\Steam\steamapps\common\Sephiria"
+dotnet build OptiFix.csproj -c Release -p:GameDir="C:\Program Files (x86)\Steam\steamapps\common\Sephiria"
 python pack.py
 $package = (Resolve-Path .\package).ProviderPath
 $steam = (Get-Process steam | Select-Object -First 1).Path
@@ -58,7 +58,7 @@ Start-Process -FilePath $steam -ArgumentList ('-applaunch 2436940 -workshop_loca
 
 If you omit `-p:GameDir`, it defaults to `..\..\Sephiria-game\Sephiria`.
 
-Check Player.log for `[PowerSaver]` lines. Each feature logs whether it installed, and a failure in one feature doesn't stop the others.
+Check Player.log for `[OptiFix]` lines. Each feature logs whether it installed, and a failure in one feature doesn't stop the others.
 
 ## Workshop page
 

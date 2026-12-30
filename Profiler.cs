@@ -11,7 +11,7 @@ using UnityEngine;
 using UnityEngine.LowLevel;
 using Debug = UnityEngine.Debug;
 
-namespace PowerSaver
+namespace OptiFix
 {
     /// <summary>
     /// Lightweight in-game profiler for release builds. Times every engine phase of the player
@@ -40,7 +40,7 @@ namespace PowerSaver
         private static Window logWindow;
 
         // Script timing.
-        private static readonly Harmony ScriptHarmony = new Harmony("inuok.powersaver.profiler");
+        private static readonly Harmony ScriptHarmony = new Harmony("nekookto.optifix.profiler");
         private static readonly Dictionary<MethodBase, int> ScriptIndex = new Dictionary<MethodBase, int>();
         private static readonly List<MethodBase> Scripts = new List<MethodBase>();
         private static long[] scriptTicks = new long[0];
@@ -143,7 +143,7 @@ namespace PowerSaver
             PlayerLoop.SetPlayerLoop(root);
             loopInstalled = true;
             StartRecorders();
-            Debug.Log(PowerSaverMod.Tag + $"Profiler on: {labels.Length} player loop markers.");
+            Debug.Log(OptiFixMod.Tag + $"Profiler on: {labels.Length} player loop markers.");
         }
 
         private static PlayerLoopSystem MakeMarker(List<string> names, string label)
@@ -184,7 +184,7 @@ namespace PowerSaver
             loopInstalled = false;
             StopRecorders();
             overlayText = "";
-            Debug.Log(PowerSaverMod.Tag + "Profiler off.");
+            Debug.Log(OptiFixMod.Tag + "Profiler off.");
         }
 
         // ---- Script timing ----------------------------------------------------------------------
@@ -213,7 +213,7 @@ namespace PowerSaver
                 }
             }
             pendingAt = 0;
-            Debug.Log(PowerSaverMod.Tag + $"Profiler: timing {pending.Count} script update methods (patching over the next few frames).");
+            Debug.Log(OptiFixMod.Tag + $"Profiler: timing {pending.Count} script update methods (patching over the next few frames).");
         }
 
         private static void PatchSomeScripts()
@@ -235,7 +235,7 @@ namespace PowerSaver
                 }
                 catch (Exception error)
                 {
-                    Debug.LogWarning(PowerSaverMod.Tag + $"Profiler could not time {method.DeclaringType?.Name}.{method.Name}: {error.Message}");
+                    Debug.LogWarning(OptiFixMod.Tag + $"Profiler could not time {method.DeclaringType?.Name}.{method.Name}: {error.Message}");
                 }
             }
             if (scriptTicks.Length < Scripts.Count)
@@ -247,7 +247,7 @@ namespace PowerSaver
             {
                 pending = null;
                 scriptsPatched = true;
-                Debug.Log(PowerSaverMod.Tag + "Profiler: script timing ready.");
+                Debug.Log(OptiFixMod.Tag + "Profiler: script timing ready.");
             }
         }
 
@@ -351,7 +351,7 @@ namespace PowerSaver
             }
             if (now - logWindow.Started >= logWindow.Length)
             {
-                if (logging) Debug.Log(PowerSaverMod.Tag + "Profiler report\n" + Report(logWindow, now, 40, 40) + Health.Long());
+                if (logging) Debug.Log(OptiFixMod.Tag + "Profiler report\n" + Report(logWindow, now, 40, 40) + Health.Long());
                 Reset(logWindow, now);
             }
         }
@@ -385,7 +385,7 @@ namespace PowerSaver
                 total += delta;
                 phases.Add((labels[i], delta));
             }
-            text.Append($"OptiFix {PowerSaverMod.Version} | {window.Frames / seconds:0.0} fps | frame {Ms(total, frames):0.00} ms | " +
+            text.Append($"OptiFix {OptiFixMod.Version} | {window.Frames / seconds:0.0} fps | frame {Ms(total, frames):0.00} ms | " +
                         $"vSync {QualitySettings.vSyncCount} target {Application.targetFrameRate} | focus {Application.isFocused}\n");
             text.Append(Rendering.Summary()).Append(" | ").Append(CpuPatches.Summary()).Append('\n');
             if (window.GpuSamples > 0)

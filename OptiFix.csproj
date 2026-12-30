@@ -2,8 +2,8 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
     <LangVersion>9.0</LangVersion>
-    <AssemblyName>PowerSaver</AssemblyName>
-    <RootNamespace>PowerSaver</RootNamespace>
+    <AssemblyName>OptiFix</AssemblyName>
+    <RootNamespace>OptiFix</RootNamespace>
     <Nullable>disable</Nullable>
     <DebugType>none</DebugType>
     <GenerateDependencyFile>false</GenerateDependencyFile>
@@ -11,7 +11,7 @@
     <OutDir>$(MSBuildProjectDirectory)\package\bin\</OutDir>
     <GameDir Condition="'$(GameDir)' == ''">$(MSBuildProjectDirectory)\..\..\Sephiria-game\Sephiria</GameDir>
     <Managed>$(GameDir)\Sephiria_Data\Managed</Managed>
-    <DefineConstants Condition="'$(DiagnosticsBuild)' == 'true'">$(DefineConstants);POWERSAVER_DIAGNOSTICS</DefineConstants>
+    <DefineConstants Condition="'$(DiagnosticsBuild)' == 'true'">$(DefineConstants);OPTIFIX_DIAGNOSTICS</DefineConstants>
     <OutDir Condition="'$(DiagnosticsBuild)' == 'true'">$(MSBuildProjectDirectory)\obj\diagnostics\bin\</OutDir>
   </PropertyGroup>
   <ItemGroup>

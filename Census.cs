@@ -10,7 +10,7 @@ using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
-namespace PowerSaver
+namespace OptiFix
 {
     /// <summary>
     /// What the GPU is being asked to draw: cameras, 2D lights and how URP batches them, UI coverage,

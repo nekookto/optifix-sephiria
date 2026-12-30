@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
-namespace PowerSaver
+namespace OptiFix
 {
     /// <summary>
     /// Unity keeps drawing UI that a CanvasGroup has faded to alpha 0: every quad is still blended
@@ -89,7 +89,7 @@ namespace PowerSaver
             try { Step(); }
             catch (Exception error)
             {
-                Debug.LogWarning(PowerSaverMod.Tag + "Faded UI culling stopped: " + error);
+                Debug.LogWarning(OptiFixMod.Tag + "Faded UI culling stopped: " + error);
                 Canvas.willRenderCanvases -= BeforeCanvases;
                 hooked = false;
                 ReleaseAll();

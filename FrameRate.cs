@@ -3,7 +3,7 @@ using HarmonyLib;
 using Mirror;
 using UnityEngine;
 
-namespace PowerSaver
+namespace OptiFix
 {
     /// <summary>
     /// Fixes the game's FPS limit (ignored by Unity while VSync is on), adds more caps, and
@@ -41,7 +41,7 @@ namespace PowerSaver
         {
             originalVSync = QualitySettings.vSyncCount;
             originalTarget = Application.targetFrameRate;
-            PowerSaverMod.Harmony.Patch(AccessTools.DeclaredMethod(typeof(DisplayManager), nameof(DisplayManager.SetVSyncAndLimitFPS)),
+            OptiFixMod.Harmony.Patch(AccessTools.DeclaredMethod(typeof(DisplayManager), nameof(DisplayManager.SetVSyncAndLimitFPS)),
                 postfix: new HarmonyMethod(typeof(FrameRate), nameof(AfterGameApplied)));
             focused = Application.isFocused;
             Application.focusChanged += OnFocusChanged;
@@ -141,7 +141,7 @@ namespace PowerSaver
             if (vSync == lastVSync && target == lastTarget) return;
             lastVSync = vSync;
             lastTarget = target;
-            Debug.Log(PowerSaverMod.Tag + $"Frame pacing: vSync {vSync}, target {target} ({reason}).");
+            Debug.Log(OptiFixMod.Tag + $"Frame pacing: vSync {vSync}, target {target} ({reason}).");
         }
 
         internal static bool InMultiplayer()

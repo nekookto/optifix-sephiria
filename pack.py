@@ -1,4 +1,4 @@
-"""Zip the runtime Workshop package after building PowerSaver.csproj."""
+"""Zip the runtime Workshop package after building OptiFix.csproj."""
 
 import json
 from pathlib import Path
@@ -10,7 +10,7 @@ package = root / "package"
 manifest = json.loads((package / "metadata.json").read_text(encoding="utf-8"))
 dist = root / "dist"
 dist.mkdir(exist_ok=True)
-release = dist / f'PowerSaver-{manifest["mod"]["version"]}.zip'
+release = dist / f'OptiFix-{manifest["mod"]["version"]}.zip'
 with TemporaryDirectory(dir=dist) as scratch:
     archive = Path(scratch) / release.name
     with ZipFile(archive, "w", ZIP_DEFLATED) as output:
@@ -19,7 +19,7 @@ with TemporaryDirectory(dir=dist) as scratch:
             path = package / module["path"]
             files += sorted(f for f in path.rglob("*") if f.is_file()) if path.is_dir() else [path]
         for file in files:
-            output.write(file, f"powersaver/{file.relative_to(package).as_posix()}")
+            output.write(file, f"optifix/{file.relative_to(package).as_posix()}")
     archive.replace(release)
 
 print(release)

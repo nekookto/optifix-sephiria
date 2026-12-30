@@ -8,7 +8,7 @@ using Mirror;
 using Unity.Jobs.LowLevel.Unsafe;
 using UnityEngine;
 
-namespace PowerSaver
+namespace OptiFix
 {
     /// <summary>
     /// Behaviour-preserving CPU trims. Each patch keeps the game's logic and only skips work whose
@@ -43,19 +43,19 @@ namespace PowerSaver
 
         internal static void Install()
         {
-            PowerSaverMod.Run("worker threads", () =>
+            OptiFixMod.Run("worker threads", () =>
             {
                 originalWorkers = JobsUtility.JobWorkerCount;
                 ApplyWorkers();
             });
-            var harmony = PowerSaverMod.Harmony;
-            PowerSaverMod.Run("solo network patch", () =>
+            var harmony = OptiFixMod.Harmony;
+            OptiFixMod.Run("solo network patch", () =>
                 harmony.Patch(AccessTools.DeclaredMethod(typeof(NetworkServer), "BroadcastToConnection"),
                     transpiler: new HarmonyMethod(typeof(CpuPatches), nameof(BroadcastTranspiler))));
-            PowerSaverMod.Run("shadow patch", () =>
+            OptiFixMod.Run("shadow patch", () =>
                 harmony.Patch(AccessTools.DeclaredMethod(typeof(Shadow), "LateUpdate"),
                     prefix: new HarmonyMethod(typeof(CpuPatches), nameof(ShadowLateUpdate))));
-            PowerSaverMod.Run("local position patch", () =>
+            OptiFixMod.Run("local position patch", () =>
                 harmony.Patch(AccessTools.DeclaredMethod(typeof(SyncLocalPosition), "LateUpdate"),
                     prefix: new HarmonyMethod(typeof(CpuPatches), nameof(SyncLocalPositionLateUpdate))));
         }
@@ -72,7 +72,7 @@ namespace PowerSaver
             int count = wanted <= 0 ? originalWorkers : Mathf.Min(wanted, originalWorkers);
             if (JobsUtility.JobWorkerCount == count) return;
             JobsUtility.JobWorkerCount = count;
-            Debug.Log(PowerSaverMod.Tag + $"Job worker threads: {count} (game started with {originalWorkers}, max {JobsUtility.JobWorkerMaximumCount}).");
+            Debug.Log(OptiFixMod.Tag + $"Job worker threads: {count} (game started with {originalWorkers}, max {JobsUtility.JobWorkerMaximumCount}).");
         }
 
         internal static void Restore()
