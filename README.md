@@ -2,8 +2,6 @@
 
 A Workshop DLL mod for Sephiria 1.1.5 that cuts CPU and GPU work at runtime without patching game files (undone when unloaded). All options are under **Mod Options › OptiFix** and apply immediately when you enter a world (DLL mods don't run on the title screen).
 
-> `modId` stays `inuok.powersaver` so saved settings carry over and Workshop updates stay compatible.
-
 ## Options
 
 Translated into all 15 game languages (`package/Localization`).
